@@ -51,6 +51,7 @@ The game's buttons on every device:
 | TinyCircuits Thumby Color | d-pad | A | B | left bumper | right bumper |
 | Playdate | d-pad | A | B | menu: restart | menu: free view |
 | Libretro | d-pad | A | B | L | R |
+| Kode Dot | d-pad | top (blue) | bottom (red) | L pad on the glass | R pad on the glass |
 | Game Boy Advance | d-pad | A | B | L | R |
 | Nintendo DS | d-pad | A | B | L | R |
 | Nintendo 3DS | d-pad or circle pad | A | B | L | R |
@@ -68,6 +69,8 @@ On the Tufty 2350 a tap of HOME is B when it is let go, held HOME is a shift lik
 
 On the Gamebuino META holding HOME for a second goes back to its loader.
 
+The Kode Dot has no side buttons: L and R are two pads drawn on the glass under the game, a finger on one holds it down. The bottom button and left held together for a second go back to kodeOS, as in every kodeOS app.
+
 ## Devices
 Every [release](https://github.com/joyrider3774/blockdude_embedded/releases) has a build for every device. `releases/` is where a build of your own puts them, it is not part of the repository:
 
@@ -83,6 +86,7 @@ Every [release](https://github.com/joyrider3774/blockdude_embedded/releases) has
 | [TinyCircuits Thumby Color](https://tinycircuits.com/products/thumby-color) | ThumbyColor_Blockdude.uf2 | put it into bootloader mode and copy it onto the RPI-RP2 drive that appears |
 | [Playdate](https://play.date/) | Playdate_Blockdude.pdx.zip | unzip it and sideload Blockdude.pdx, the same pdx runs in the Playdate simulator |
 | [Libretro / RetroArch](https://www.retroarch.com/) | Libretro_Blockdude.zip | copy blockdude_libretro.dll into RetroArch's cores folder and blockdude_libretro.info into its info folder, then Load Core and Start Core |
+| [Kode Dot](https://docs.kode.diy) | KodeDot_Blockdude.bin | a kodeOS app: write it into kodeOS's mailbox, `python -m esptool --chip esp32p4 write-flash 0x1a00000 KodeDot_Blockdude.bin`, and kodeOS adopts it on the next boot and keeps it in its launcher. In the [kode-emu](https://github.com/kodediy/kode-emu) emulator: `kode-emu install KodeDot_Blockdude.bin` |
 | [Game Boy Advance](https://en.wikipedia.org/wiki/Game_Boy_Advance) | GBA_Blockdude.gba | put it on a flash cart or open it in an emulator, the progress is saved in the cartridge's SRAM |
 | [Nintendo DS](https://en.wikipedia.org/wiki/Nintendo_DS) | NDS_Blockdude.nds | put it on a flash card or open it in an emulator, the progress is saved next to it in Blockdude.sav |
 | [Nintendo 3DS](https://en.wikipedia.org/wiki/Nintendo_3DS) | 3DS_Blockdude.3dsx | copy it into /3ds/ on the SD card and start it from the Homebrew Launcher, or open it in an emulator, the progress is saved in sdmc:/3ds/Blockdude/ |
@@ -120,6 +124,8 @@ On the PlayStation Portable the game is doubled to 256x256 in the middle of the 
 
 On the PlayStation Vita the game is blown up four times to 512x512 in the middle of the display, and the high scores are saved in ux0:data/Blockdude/Blockdude.sav.
 
+On the Kode Dot the game is scaled three times to 384x384 in the middle of its 410x502 screen, by the ESP32-P4's pixel accelerator, with the L and R pads in the bar under it. The progress is saved in kodeOS's own flash storage, in flash/Blockdude_embedded/save.bin, so it is kept without a microSD card. That build has been tried in the kode-emu emulator, not on the device itself yet.
+
 ## Building
 `python tools/build_releases.py` builds a release for every device  
 `python tools/convert_skins.py` turns the images in `assets/skins` and `assets/skins2` into the headers the game includes  
@@ -147,6 +153,7 @@ The script looks for everything in the place it is installed in here. A tool som
 | `--pspdev DIR` | the pspdev toolchain | `C:/psp_dev`, `PSPDEV_DIR` |
 | `--vitasdk DIR` | VitaSDK | `C:/psvita_dev`, `VITASDK` |
 | `--sdl2-mingw DIR` | SDL2's mingw package, its x86_64-w64-mingw32 folder | `SDL2_MINGW` |
+| `--kodedot-idf DIR` | ESP-IDF 6.1 for the Kode Dot build, which fetches kode-sdk itself on its first build | `C:/github/esp-idf-v6.1`, `KODEDOT_IDF_PATH` |
 
 Only the devices being built need their tool, so one missing toolchain does not stop the rest:
 
