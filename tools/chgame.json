@@ -8,5 +8,13 @@
   "license": "MIT",
   "url": "https://github.com/joyrider3774/blockdude_embedded",
   "sourceUrl": "https://github.com/joyrider3774/blockdude_embedded",
-  "sdcard": "sdcard"
+  "sdcard": "sdcard",
+  "buttons": [
+    {"control": "D-pad", "action": "Move / up: pick up or drop"},
+    {"control": "A", "action": "Confirm / pick up or drop"},
+    {"control": "B", "action": "Back / quit level"},
+    {"control": "SELECT", "action": "Restart level"},
+    {"control": "START", "action": "Free view on/off"},
+    {"control": "Hold START", "action": "Back to game menu"}
+  ]
 }
