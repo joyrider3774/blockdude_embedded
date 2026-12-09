@@ -7,9 +7,9 @@ This version of the game is based on the GP2X port of blockdude i made over a de
 ## Screenshots
 The browser build, at twice the game's own 128x128:
 
-| Title screen | In game |
-| --- | --- |
-| ![Blockdude title screen](metadata/screenshots/title.png) | ![Blockdude in game](metadata/screenshots/ingame.png) |
+| Title screen | In game | Box art |
+| --- | --- | --- |
+| ![Blockdude title screen](metadata/screenshots/title.png) | ![Blockdude in game](metadata/screenshots/ingame.png) | <img src="metadata/boxart.png" alt="Blockdude box art" width="256"> |
 
 ## Game Features:
 - 21 levels from original blockman game by Soleau Software + 4 levels made by me, in 2 level packs
